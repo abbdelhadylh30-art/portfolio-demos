@@ -26,12 +26,20 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_AE"],
-    images: [{ url: "/images/hero.jpg", width: 1248, height: 832 }],
+    images: [
+      {
+        url: "/og/lumiere-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Serene emerald and gold treatment room at Lumière Aesthetic Clinic",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Lumière Aesthetic Clinic — Jumeirah, Dubai",
     description: "Physician-led aesthetic care in Arabic & English.",
+    images: ["/og/lumiere-og.jpg"],
   },
   robots: { index: false, follow: false },
 };

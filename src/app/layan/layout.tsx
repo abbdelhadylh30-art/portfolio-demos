@@ -28,12 +28,20 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_EG"],
-    images: [{ url: "/images/layan/hero.jpg", width: 1440, height: 1080 }],
+    images: [
+      {
+        url: "/og/layan-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Warm minimalist living room with bronze accents designed by Layan Interiors",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Layan Interiors — Interior Architecture Studio",
     description: "Residential & hospitality interiors across Egypt and the Gulf.",
+    images: ["/og/layan-og.jpg"],
   },
   robots: { index: false, follow: false },
 };

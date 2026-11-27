@@ -101,16 +101,63 @@ export default function Home() {
             Abdelhady Gabriel — Concept Spec Demos
           </p>
           <h1 className="font-display mt-5 text-4xl leading-tight text-[#f4ede0] sm:text-5xl">
-            Three niches. Three demos.
+            Concept demos,
             <br />
-            <span className="italic text-[#c8ab77]">One stack.</span>
+            <span className="italic text-[#c8ab77]">built like real products.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#a89e8d]">
-            Spec websites for high-value local businesses in Egypt &amp; the Gulf —
-            bilingual by default, booking-driven, and fast. Each is a fictional
-            brand built like a real product.
+            Booking-driven sites for Egypt &amp; the Gulf, a bilingual
+            e-commerce store, and single-file local-business pages — each one
+            is a fictional brand built like a real product.
           </p>
         </div>
+
+        {/* Featured: CaseCraft — full e-commerce build (external deployment) */}
+        <a
+          href="https://mobile-accessories-store-taupe.vercel.app"
+          className="group mb-6 mt-2 flex flex-col overflow-hidden rounded-2xl border border-orange-700/40 bg-[#1b1710] transition-all duration-500 hover:border-orange-500 md:flex-row"
+        >
+          <div className="relative w-full overflow-hidden md:w-1/2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/og/casecraft-og.jpg"
+              alt="Premium smartphone in a matte black CaseCraft case with orange rim lighting"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#14100c]/60 via-transparent to-transparent md:bg-gradient-to-r" />
+            <div className="absolute bottom-4 start-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#e8ddc7]">
+              <MapPin className="h-3.5 w-3.5" aria-hidden />
+              Full e-commerce · EN / AR · RTL
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col justify-center p-6 md:w-1/2 md:p-8">
+            <div className="flex items-center gap-3">
+              <h2 className="font-display text-2xl text-[#f4ede0]">CaseCraft</h2>
+              <span className="rounded-full bg-orange-600/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-orange-400">
+                Featured
+              </span>
+            </div>
+            <p className="mt-1 text-[13px] uppercase tracking-[0.18em] text-[#8d8375]">
+              Mobile Accessories Store &amp; Custom Case Studio
+            </p>
+            <ul className="mt-5 space-y-2 text-[13.5px] leading-relaxed text-[#b3a893]">
+              {[
+                "Complete store: cart, checkout, orders, promos & admin",
+                "Custom case design studio with live print preview",
+                "Bilingual EN/AR with native RTL · mobile-first",
+              ].map((p) => (
+                <li key={p} className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#a98c5f]" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#d9c5a0] transition-colors group-hover:text-[#f4ede0]">
+              Enter demo
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
+            </span>
+          </div>
+        </a>
 
         {/* Demo cards */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -232,7 +279,7 @@ export default function Home() {
           </Link>
         </div>
         <p className="mt-6 text-[11.5px] text-[#6b6355]">
-          Next.js 16 · React 19 · Tailwind 4 · shadcn/ui · Prisma — all three demos share one codebase, deployable separately.
+          Next.js 16 · React 19 · Tailwind 4 · shadcn/ui · Prisma — the booking demos share one codebase, deployable separately.
         </p>
       </main>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Globe, Menu, Snowflake, X } from "lucide-react";
+import { Globe, Menu, Snowflake, X, ArrowLeft } from "lucide-react";
 import { useCoolfixLang } from "@/lib/coolfix-i18n";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +60,14 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <a
+            href="/"
+            className="hidden items-center gap-1.5 rounded-full border border-coolfix-line px-3.5 py-2 text-[12.5px] font-semibold text-coolfix-fog transition-colors hover:border-coolfix-teal hover:text-coolfix-teal-deep xl:inline-flex"
+            title="Back to all demos"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            All demos
+          </a>
           <button
             onClick={toggle}
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-coolfix-line px-3.5 text-[12.5px] font-semibold text-coolfix-ink transition-colors hover:border-coolfix-teal hover:text-coolfix-teal-deep"
@@ -110,6 +118,14 @@ export function Header() {
             className="mt-2 rounded-full bg-coolfix-teal px-5 py-3 text-center text-[14px] font-semibold text-white"
           >
             {t.nav.book}
+          </a>
+          <a
+            href="/"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-center gap-2 rounded-full border border-coolfix-line px-5 py-3 text-center text-[14px] font-semibold text-coolfix-fog"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            All demos
           </a>
         </div>
       </nav>

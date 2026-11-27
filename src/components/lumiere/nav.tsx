@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Phone, Languages, X } from "lucide-react";
+import { Menu, Phone, Languages, X, ArrowLeft } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -75,6 +75,16 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Back to the demos hub */}
+          <a
+            href="/"
+            className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-3.5 py-2 text-xs font-semibold text-muted-foreground backdrop-blur transition-all hover:border-gold hover:text-gold xl:inline-flex"
+            title="Back to all demos"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            All demos
+          </a>
+
           {/* Language toggle */}
           <button
             onClick={toggle}
@@ -119,7 +129,7 @@ export function Nav() {
       <div
         className={cn(
           "overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl transition-all duration-500 lg:hidden",
-          open ? "max-h-[420px]" : "max-h-0 border-t-0"
+          open ? "max-h-[520px]" : "max-h-0 border-t-0"
         )}
       >
         <ul className="space-y-1 px-6 py-4">
@@ -140,6 +150,15 @@ export function Nav() {
             >
               {t.nav.book}
             </Button>
+          </li>
+          <li>
+            <a
+              href="/"
+              className="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              All demos
+            </a>
           </li>
         </ul>
       </div>

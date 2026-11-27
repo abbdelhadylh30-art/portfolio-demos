@@ -35,12 +35,20 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_EG"],
-    images: [{ url: "/images/coolfix/hero.jpg", width: 1200, height: 800 }],
+    images: [
+      {
+        url: "/og/coolfix-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "CoolFix technician servicing a modern air conditioning unit in a bright apartment",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "CoolFix — AC & Home Maintenance, Cairo · Riyadh",
     description: "Technician at your door in ~90 minutes. Fixed prices, 12-month warranty.",
+    images: ["/og/coolfix-og.jpg"],
   },
   robots: { index: false, follow: false },
 };

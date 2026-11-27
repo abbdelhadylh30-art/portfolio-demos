@@ -8,10 +8,13 @@ Three concept websites with working booking systems, built as spec pieces for bu
 
 | Demo | Niche | Route | What it proves |
 | --- | --- | --- | --- |
+| **CaseCraft** | Mobile accessories / e-commerce | [mobile-accessories-store-taupe.vercel.app](https://mobile-accessories-store-taupe.vercel.app) | Full store: cart, checkout, order tracking, promos, reviews, wishlist, AI art inspiration, custom case studio with live print preview, admin dashboard — bilingual EN/AR with native RTL |
 | **CoolFix Technical Services** · كول فيكس | Home services / HVAC & maintenance | `/coolfix` | 5-step dispatch booking with 2-hour arrival windows, emergency fast-path (+EGP 150), live jobs board, care plans, bilingual WhatsApp deep-link confirmation |
 | **Layan Interiors** · ليان | Interior architecture studio | `/layan` | Multi-page architecture with crawlable case-study URLs (`/work/[slug]`), consultation booking with budget pre-qualification |
 | **Lumière Aesthetic Clinic** · لومير | Med spa / aesthetic clinic | `/lumiere` | One-page scrollytelling experience, 4-step treatment booking wizard with time slots |
 | **Bookings dashboard** | — | `/admin` | Every request from all three demos in one place, with status management |
+
+Every demo carries a dedicated 1200×630 Open Graph card (`public/og/`) and an "All demos" button in its header that returns to this hub.
 
 ### Standalone HTML demos (Canadian local businesses)
 

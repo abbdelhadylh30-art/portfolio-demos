@@ -1397,6 +1397,26 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
 </script>
+
+<!-- Back to demos hub -->
+<a href="/" class="back-to-demos-pill" title="Back to all demos"
+   style="position:fixed;bottom:1rem;left:1rem;z-index:9999;display:inline-flex;align-items:center;gap:.45rem;
+          padding:.6rem .95rem;border-radius:999px;background:#123049;border:1.5px solid rgba(234,84,24,.55);
+          color:#fff;font-family:inherit;font-size:.82rem;font-weight:700;letter-spacing:.02em;
+          text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28);backdrop-filter:blur(6px);
+          -webkit-backdrop-filter:blur(6px);opacity:.92;transition:opacity .2s,transform .2s;">
+  <span aria-hidden="true" style="color:#ea5418;font-weight:800;">&larr;</span>
+  All demos
+</a>
+<script>
+(function(){
+  var pill=document.querySelector('.back-to-demos-pill');
+  if(pill){
+    pill.addEventListener('mouseenter',function(){pill.style.opacity='1';pill.style.transform='translateY(-2px)';});
+    pill.addEventListener('mouseleave',function(){pill.style.opacity='.92';pill.style.transform='none';});
+  }
+})();
+</script>
 </body>
 </html>
 

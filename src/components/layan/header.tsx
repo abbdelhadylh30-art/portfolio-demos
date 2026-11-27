@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowLeft } from "lucide-react";
 import { useLayanLang } from "@/lib/layan-i18n";
 import { cn } from "@/lib/utils";
 
@@ -90,6 +90,21 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Back to the demos hub */}
+          <a
+            href="/"
+            className={cn(
+              "hidden items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-medium tracking-wide transition-all xl:inline-flex",
+              solid
+                ? "border-layan-stone text-layan-fog hover:border-layan-bronze hover:text-layan-ink"
+                : "border-white/40 text-white/80 hover:border-white hover:text-white"
+            )}
+            title="Back to all demos"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            All demos
+          </a>
+
           {/* Language toggle */}
           <button
             onClick={toggle}
@@ -153,6 +168,14 @@ export function Header() {
             >
               {t.nav.book}
             </Link>
+            <a
+              href="/"
+              onClick={() => setOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 rounded-full border border-layan-stone px-5 py-3 text-center text-[12px] font-medium uppercase tracking-[0.14em] text-layan-fog"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              All demos
+            </a>
           </nav>
         </div>
       )}
