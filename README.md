@@ -13,6 +13,16 @@ Three concept websites with working booking systems, built as spec pieces for bu
 | **Lumière Aesthetic Clinic** · لومير | Med spa / aesthetic clinic | `/lumiere` | One-page scrollytelling experience, 4-step treatment booking wizard with time slots |
 | **Bookings dashboard** | — | `/admin` | Every request from all three demos in one place, with status management |
 
+### Standalone HTML demos (Canadian local businesses)
+
+Three single-file landing pages in `public/`, each shipped with full on-page SEO — canonical URLs, Open Graph + Twitter cards, custom 1200×630 OG images in `public/og/`, local-business structured data (with services, hours, geo, FAQ), and a sitemap (`/sitemap.xml`):
+
+| Demo | Niche | Route | Schema |
+| --- | --- | --- | --- |
+| **Harbourview Driving School** | Driving school — Beechville / Halifax, NS | `/harbourview-driving-school-demo.html` | `DrivingSchool` + `FAQPage` |
+| **Home Cleaning Services** | House cleaning — Barrie, ON | `/home-cleaning-barrie-website.html` | `HouseCleaner` + `FAQPage` |
+| **Simcoe Mechanical & Water Treatment** | HVAC / water treatment — Barrie, ON | `/simcoe-mechanical-handyman-demo.html` | `HVACBusiness` + `FAQPage` |
+
 Start at `/` for the hub that links them all.
 
 ## Why these niches

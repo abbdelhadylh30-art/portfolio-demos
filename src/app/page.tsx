@@ -49,6 +49,48 @@ const demos = [
   },
 ];
 
+const staticDemos = [
+  {
+    href: "/harbourview-driving-school-demo.html",
+    name: "Harbourview Driving School",
+    place: "Beechville · Halifax, NS",
+    image: "/og/harbourview-driving-school-og.png",
+    alt: "Harbourview Driving School training car on a coastal Nova Scotia road at golden hour",
+    points: [
+      "Single-page lead-gen site with booking form",
+      "Local SEO: DrivingSchool + FAQ schema, OG image",
+      "Nova Scotia beginner course & road-test packages",
+    ],
+    tone: "border-sky-800/40 hover:border-sky-600",
+  },
+  {
+    href: "/home-cleaning-barrie-website.html",
+    name: "Home Cleaning Services",
+    place: "Barrie, ON",
+    image: "/og/home-cleaning-barrie-og.png",
+    alt: "Freshly cleaned bright living room in Barrie with a cleaning caddy, sunlight streaming in",
+    points: [
+      "Flat-price service menu with quote form",
+      "Local SEO: HouseCleaner + FAQ schema, OG image",
+      "Weekly, biweekly, deep & move-out cleans",
+    ],
+    tone: "border-emerald-700/40 hover:border-emerald-500",
+  },
+  {
+    href: "/simcoe-mechanical-handyman-demo.html",
+    name: "Simcoe Mechanical & Water Treatment",
+    place: "Barrie · Simcoe County, ON",
+    image: "/og/simcoe-mechanical-og.png",
+    alt: "HVAC technician servicing a furnace in a Barrie basement utility room",
+    points: [
+      "24/7 emergency positioning + work-order form",
+      "Local SEO: HVACBusiness + FAQ schema, OG image",
+      "Furnace, AC, water heaters & treatment",
+    ],
+    tone: "border-orange-700/40 hover:border-orange-500",
+  },
+];
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-[#14100c] text-[#ece5d8]">
@@ -113,6 +155,59 @@ export default function Home() {
                 </span>
               </div>
             </Link>
+          ))}
+        </div>
+
+        {/* Canadian local-business demos (standalone HTML) */}
+        <div className="reveal is-visible mt-16">
+          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#a98c5f]">
+            Standalone HTML · Canadian Local Business
+          </p>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#a89e8d]">
+            Single-file landing pages for solo businesses in Nova Scotia and
+            Ontario — each ships with full on-page SEO, local-business
+            structured data, and a custom Open Graph card.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {staticDemos.map((d) => (
+            <a
+              key={d.href}
+              href={d.href}
+              className={`group flex flex-col overflow-hidden rounded-2xl border bg-[#1b1710] transition-all duration-500 ${d.tone}`}
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={d.image}
+                  alt={d.alt}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14100c]/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 start-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#e8ddc7]">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden />
+                  {d.place}
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h2 className="font-display text-2xl text-[#f4ede0]">{d.name}</h2>
+                <p className="mt-1 text-[13px] uppercase tracking-[0.18em] text-[#8d8375]">
+                  Standalone HTML · SEO-ready
+                </p>
+                <ul className="mt-5 space-y-2 text-[13.5px] leading-relaxed text-[#b3a893]">
+                  {d.points.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#a98c5f]" aria-hidden />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#d9c5a0] transition-colors group-hover:text-[#f4ede0]">
+                  Enter demo
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                </span>
+              </div>
+            </a>
           ))}
         </div>
 
