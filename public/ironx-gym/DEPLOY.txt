@@ -1,0 +1,46 @@
+IRONX GYM DEMO — STATIC BUILD FOR CLOUDFLARE PAGES
+================================================
+
+What this is
+------------
+The complete production build (static export) of the IRONX gym booking
+sales-demo PWA. Everything is pre-built: HTML, JavaScript chunks, fonts,
+icons, the web app manifest, and the service worker with a full precache
+list. There is no backend, no server code, and nothing to configure.
+
+How to deploy (option A — dashboard, no tools needed)
+-----------------------------------------------------
+1. Go to https://dash.cloudflare.com → Workers & Pages → Create → Pages
+   → "Upload assets" (or drag-and-drop a folder).
+2. Create a NEW project (suggested name: ironx-demo or gymname-demo).
+3. Upload the CONTENTS of this zip (index.html must be at the root).
+   - If dragging a folder: unzip first, drag the folder that contains
+     index.html.
+4. Cloudflare gives you a https://<project>.pages.dev URL instantly.
+5. Open that URL on your Android phone → Chrome menu → "Add to Home
+   screen" → launch from the icon → put the phone in airplane mode to
+   verify the offline demo.
+
+How to deploy (option B — command line)
+---------------------------------------
+    npx wrangler pages deploy . --project-name=ironx-demo
+(run from inside this unzipped folder; wrangler will offer to create
+the project if it does not exist yet)
+
+Rebranding before a pitch (the 5-minute flow)
+---------------------------------------------
+1. In the SOURCE project, edit src/config/brand.ts (gym name, initials,
+   accent color, classes, phone, address).
+2. npm run build   (~15 seconds; regenerates icons + manifest + site)
+3. Deploy the new out/ folder to a FRESH Cloudflare Pages project —
+   one Pages project per gym, so each gym gets its own clean URL.
+
+Notes
+-----
+- The service worker precaches every file; the app works fully offline
+  the moment it is installed on a phone.
+- Demo data lives in the visitor's localStorage. The owner-mode
+  Settings tab has "Reset demo data" to restore the seed between pitches.
+- Owner mode: tap the gear icon on the member home screen, PIN 1234.
+
+Build: IRONX / "IX" / accent #C8F135 — generated 2026-10-15.

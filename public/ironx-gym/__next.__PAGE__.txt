@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[63141,["/ironx-gym/_next/static/chunks/9f157f953cd48d7a.js","/ironx-gym/_next/static/chunks/5b50537c716ed392.js","/ironx-gym/_next/static/chunks/76cd1ec21202d070.js"],"AppShell"]
+3:I[97367,["/ironx-gym/_next/static/chunks/2f236954d6a65e12.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"OSjlQYUloCiCcZKq1voLJ","rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/ironx-gym/_next/static/chunks/76cd1ec21202d070.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

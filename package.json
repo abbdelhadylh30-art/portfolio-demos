@@ -2,7 +2,7 @@
   "name": "portfolio-demos",
   "version": "1.0.0",
   "private": true,
-  "description": "Bilingual (AR/EN) concept websites with working booking systems — med spa, interior design, home services.",
+  "description": "Bilingual (AR/EN) concept websites with working booking systems — fitness apps, med spa, interior design, home services, and e-commerce.",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

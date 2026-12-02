@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://demos.abdelhadygabriel.me"),
   title: "Concept Spec Demos — Abdelhady Gabriel",
   description:
-    "Concept websites with real booking flows, bilingual AR/EN builds, and full e-commerce — spec pieces for niche local businesses. By Abdelhady Gabriel.",
+    "Concept websites with real booking flows, bilingual AR/EN builds, fitness apps, and full e-commerce — spec pieces for niche local businesses. By Abdelhady Gabriel.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "Concept Spec Demos — Abdelhady Gabriel",
