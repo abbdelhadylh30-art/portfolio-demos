@@ -16,7 +16,7 @@ export type Booking = {
   id: string;
   createdAt: Date;
   reference: string;
-  brand: "lumiere" | "layan" | "coolfix";
+  brand: "lumiere" | "layan" | "coolfix" | "muscle-temple";
   treatmentKey: string | null;
   treatmentEn: string | null;
   treatmentAr: string | null;

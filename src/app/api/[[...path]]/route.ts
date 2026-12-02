@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { findBranch } from "@/lib/mt-data";
 
 /**
  * All booking endpoints live in this single catch-all route handler on
@@ -24,7 +25,7 @@ export const dynamic = "force-dynamic";
 
 const STATUSES = ["pending", "confirmed", "closed"];
 
-function makeReference(prefix: "LUM-" | "LY-" | "CF-") {
+function makeReference(prefix: "LUM-" | "LY-" | "CF-" | "MT-") {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let ref = prefix;
   for (let i = 0; i < 6; i++) {
@@ -150,8 +151,96 @@ async function createCoolfix(req: NextRequest) {
   return NextResponse.json({ ok: true, reference: booking.reference });
 }
 
+
+/* ---------- Muscle Temple Club: POST /api/mt-bookings ---------- */
+const MT_BRANCH_SLUGS = ["nasr-city", "new-cairo", "el-shorouk", "dokki"];
+const MT_GOALS = ["trial", "membership", "pt", "ladies"];
+const MT_GOAL_LABELS: Record<string, string> = {
+  trial: "Free trial session",
+  membership: "Membership inquiry",
+  pt: "Personal training",
+  ladies: "Ladies membership",
+};
+/* Egyptian mobile: optional +20/0020/0 prefix, then 1[0125] + 8 digits */
+const MT_PHONE_RE = /^(\+20|0020|0)?1[0125]\d{8}$/;
+
+async function createMuscleTemple(req: NextRequest) {
+  const body = await req.json().catch(() => null);
+  const { name, phone, branchSlug, goal, preferredDay, preferredTime, message } = body ?? {};
+
+  if (!isStr(name) || !isStr(phone) || !isStr(branchSlug) || !isStr(goal)) {
+    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  }
+
+  /* Field-level validation mirroring the mockup's zod schema */
+  const fieldErrors: Record<string, string> = {};
+  if (name.trim().length < 2 || name.trim().length > 80) {
+    fieldErrors.name = "Name is too short";
+  }
+  if (!MT_PHONE_RE.test(phone.trim())) {
+    fieldErrors.phone = "Enter a valid Egyptian mobile number";
+  }
+  if (!MT_BRANCH_SLUGS.includes(branchSlug)) {
+    fieldErrors.branchSlug = "Unknown branch";
+  }
+  if (!MT_GOALS.includes(goal)) {
+    fieldErrors.goal = "Invalid goal";
+  }
+  /* The client sends display labels like "Evening (17:00-21:00)" (21 chars),
+     which exceed the mockup's original zod max(20) — that cap would reject
+     every Morning/Evening booking, so it's loosened here to match. */
+  if (!isStr(preferredDay) || preferredDay.trim().length < 1 || preferredDay.length > 40) {
+    fieldErrors.preferredDay = "Pick a preferred day";
+  }
+  if (!isStr(preferredTime) || preferredTime.trim().length < 1 || preferredTime.length > 40) {
+    fieldErrors.preferredTime = "Pick a preferred time";
+  }
+  if (isStr(message) && message.trim().length > 500) {
+    fieldErrors.message = "Message is too long";
+  }
+  if (Object.keys(fieldErrors).length > 0) {
+    return NextResponse.json({ error: "Validation failed", fieldErrors }, { status: 400 });
+  }
+
+  const branch = findBranch(branchSlug);
+  if (!branch) {
+    return NextResponse.json({ error: "Unknown branch" }, { status: 400 });
+  }
+
+  const booking = await db.booking.create({
+    data: {
+      reference: makeReference("MT-"),
+      brand: "muscle-temple",
+      name: clean(name, 80),
+      phone: clean(phone, 40),
+      service: MT_GOAL_LABELS[goal] ?? goal,
+      city: branch.name,
+      date: clean(preferredDay, 40),
+      time: clean(preferredTime, 40),
+      notes: isStr(message) && message ? clean(message, 500) : null,
+      locale: "en",
+    },
+  });
+
+  return NextResponse.json(
+    {
+      ok: true,
+      reference: booking.reference,
+      booking: {
+        name: booking.name,
+        branch: branch.name,
+        goal,
+        preferredDay: booking.date,
+        preferredTime: booking.time,
+      },
+      whatsapp: branch.whatsapp,
+    },
+    { status: 201 }
+  );
+}
+
 /* ---------- GET lists ---------- */
-async function listBookings(brand: "lumiere" | "layan" | "coolfix") {
+async function listBookings(brand: "lumiere" | "layan" | "coolfix" | "muscle-temple") {
   const bookings = await db.booking.findMany({
     where: { brand },
     orderBy: { createdAt: "desc" },
@@ -172,6 +261,8 @@ const ENDPOINTS = {
     "GET /api/layan-bookings",
     "POST /api/coolfix-bookings",
     "GET /api/coolfix-bookings",
+    "POST /api/mt-bookings",
+    "GET /api/mt-bookings",
   ],
 };
 
@@ -197,6 +288,8 @@ export async function GET(req: NextRequest) {
       return listBookings("layan");
     case "coolfix-bookings":
       return listBookings("coolfix");
+    case "mt-bookings":
+      return listBookings("muscle-temple");
     default:
       return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
@@ -219,6 +312,8 @@ export async function POST(req: NextRequest) {
         return await createLayan(req);
       case "coolfix-bookings":
         return await createCoolfix(req);
+      case "mt-bookings":
+        return await createMuscleTemple(req);
       default:
         return NextResponse.json({ error: "Not found" }, { status: 404 });
     }

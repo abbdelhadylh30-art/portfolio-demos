@@ -2,7 +2,7 @@
   "name": "portfolio-demos",
   "version": "1.0.0",
   "private": true,
-  "description": "Bilingual (AR/EN) concept websites with working booking systems — fitness apps, med spa, interior design, home services, and e-commerce.",
+  "description": "Bilingual (AR/EN) concept websites with working booking systems — gyms, med spa, interior design, home services, and e-commerce.",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.11",
+    "@radix-ui/react-dialog": "^1.3.1",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-select": "^2.2.5",
     "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tabs": "^1.2.1",
     "@radix-ui/react-toast": "^1.2.14",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

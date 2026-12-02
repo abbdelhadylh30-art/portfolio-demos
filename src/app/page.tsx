@@ -46,20 +46,20 @@ const featured: Demo = {
 /* Category: Fitness & Wellness */
 const fitnessDemos: Demo[] = [
   {
-    href: "/ironx-gym",
-    name: "IronX Gym",
-    nameAr: "آيرون إكس",
-    badge: "Fitness · Member App",
-    niche: "Gym Booking App · PWA",
-    place: "Mobile-first · Arabic-first",
-    image: "/images/ironx/hero.jpg",
-    alt: "IronX gym member app showing today's class schedule in Arabic with booking states",
+    href: "/muscle-temple",
+    name: "Muscle Temple Club",
+    nameAr: "معبد العضلات",
+    badge: "Fitness · Booking Demo",
+    niche: "Gym — 4 Branches in Cairo",
+    place: "Nasr City · New Cairo · El Shorouk · Dokki",
+    image: "/mt/images/hero.png",
+    alt: "Muscle Temple Club gym floor with members training under ember-orange lighting",
     points: [
-      "AR/EN member app: classes, availability & booking",
-      "Installable PWA with offline-first service worker",
-      "Static export served straight from this hub",
+      "Live weekly class schedules across 4 branches",
+      "Transparent EGP pricing + ladies-only hours",
+      "Booking flow → MT- reference + WhatsApp deep link",
     ],
-    tone: "border-lime-600/40 hover:border-lime-400",
+    tone: "border-red-800/50 hover:border-red-600",
   },
   {
     href: "https://fitness-house-phi.vercel.app",
@@ -290,8 +290,8 @@ export default function Home() {
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#a89e8d]">
             Booking-driven sites for Egypt &amp; the Gulf, a bilingual
-            e-commerce store, fitness apps, and single-file local-business
-            pages — each one is a fictional brand built like a real product.
+            e-commerce store, gyms, and single-file local-business pages —
+            each one is a fictional brand built like a real product.
           </p>
         </div>
 
@@ -348,9 +348,9 @@ export default function Home() {
           icon={<Dumbbell className="h-4 w-4 text-[#a98c5f]" aria-hidden />}
           label="Fitness &amp; Wellness"
         >
-          The gym-side demos: an Arabic-first gym member app served directly
-          from this hub, and a boutique studio site running on its own
-          deployment.
+          The gym-side demos: a 4-branch Cairo gym with live schedules and
+          instant booking served from this hub, and a boutique studio site
+          running on its own deployment.
         </SectionHead>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {fitnessDemos.map((d) => (

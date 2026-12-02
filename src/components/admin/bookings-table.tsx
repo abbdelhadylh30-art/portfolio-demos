@@ -36,6 +36,7 @@ const brandMeta: Record<string, { label: string; cls: string }> = {
   layan: { label: "Layan", cls: "bg-[#9a7742]/20 text-[#d9c5a0] border-[#9a7742]/40" },
   lumiere: { label: "Lumière", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" },
   coolfix: { label: "CoolFix", cls: "bg-teal-500/15 text-teal-300 border-teal-500/30" },
+  "muscle-temple": { label: "Muscle Temple", cls: "bg-orange-500/15 text-orange-300 border-orange-500/30" },
 };
 
 export function BookingsTable({
@@ -48,7 +49,7 @@ export function BookingsTable({
   refreshing?: boolean;
 }) {
   const [rows, setRows] = useState(initial);
-  const [brand, setBrand] = useState<"all" | "layan" | "lumiere" | "coolfix">("all");
+  const [brand, setBrand] = useState<"all" | "layan" | "lumiere" | "coolfix" | "muscle-temple">("all");
   const [updating, setUpdating] = useState<string | null>(null);
 
   const shown = brand === "all" ? rows : rows.filter((r) => r.brand === brand);
@@ -57,6 +58,7 @@ export function BookingsTable({
     layan: rows.filter((r) => r.brand === "layan").length,
     lumiere: rows.filter((r) => r.brand === "lumiere").length,
     coolfix: rows.filter((r) => r.brand === "coolfix").length,
+    "muscle-temple": rows.filter((r) => r.brand === "muscle-temple").length,
   };
 
   async function updateStatus(id: string, status: string) {
@@ -90,7 +92,7 @@ export function BookingsTable({
             </Link>
             <h1 className="font-display mt-3 text-3xl text-[#f4ede0]">Bookings dashboard</h1>
             <p className="mt-1 text-[13px] text-[#8d8375]">
-              Every booking from all three concept demos, in one place.
+              Every booking from all the concept demos, in one place.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -117,7 +119,7 @@ export function BookingsTable({
 
         {/* Brand tabs */}
         <div className="mt-8 flex flex-wrap gap-2">
-          {(["all", "layan", "lumiere", "coolfix"] as const).map((b) => (
+          {(["all", "layan", "lumiere", "coolfix", "muscle-temple"] as const).map((b) => (
             <button
               key={b}
               onClick={() => setBrand(b)}

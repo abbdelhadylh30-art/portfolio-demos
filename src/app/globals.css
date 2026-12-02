@@ -332,3 +332,125 @@ html[dir="rtl"] .cf-eyebrow {
     opacity: 0.35;
   }
 }
+
+/* ---------- Muscle Temple Club — scoped ember-dark theme ----------
+   The demo lives under /muscle-temple inside a .mt-scope wrapper that
+   carries its own font variables. Every shadcn utility used by the mt
+   components (bg-background, bg-popover, border-border, ...) resolves
+   from the palette below inside that subtree only. */
+.mt-scope {
+  --radius: 0.5rem;
+  /* Ember-dark palette (site is intentionally dark-only) */
+  --background: oklch(0.13 0.008 45);
+  --foreground: oklch(0.96 0.008 80);
+  --card: oklch(0.165 0.01 45);
+  --card-foreground: oklch(0.96 0.008 80);
+  --popover: oklch(0.155 0.01 45);
+  --popover-foreground: oklch(0.96 0.008 80);
+  --primary: oklch(0.65 0.24 34);
+  --primary-foreground: oklch(0.98 0.005 80);
+  --secondary: oklch(0.22 0.01 45);
+  --secondary-foreground: oklch(0.96 0.008 80);
+  --muted: oklch(0.21 0.01 45);
+  --muted-foreground: oklch(0.67 0.015 60);
+  --accent: oklch(0.25 0.02 40);
+  --accent-foreground: oklch(0.96 0.008 80);
+  --destructive: oklch(0.62 0.23 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.65 0.24 34);
+  --chart-1: oklch(0.65 0.24 34);
+  --chart-2: oklch(0.72 0.16 70);
+  --chart-3: oklch(0.5 0.2 25);
+  --chart-4: oklch(0.75 0.1 85);
+  --chart-5: oklch(0.4 0.15 30);
+  --sidebar: oklch(0.165 0.01 45);
+  --sidebar-foreground: oklch(0.96 0.008 80);
+  --sidebar-primary: oklch(0.65 0.24 34);
+  --sidebar-primary-foreground: oklch(0.98 0.005 80);
+  --sidebar-accent: oklch(0.25 0.02 40);
+  --sidebar-accent-foreground: oklch(0.96 0.008 80);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.65 0.24 34);
+  /* Typography — re-point the hub's font vars at Muscle Temple's stack */
+  --font-body: var(--font-geist-sans);
+  --font-display: var(--font-bebas);
+  --font-display-ar: var(--font-cairo);
+  letter-spacing: normal;
+  background: var(--background);
+  color: var(--foreground);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    oklch(0.65 0.24 34 / 9%),
+    transparent
+  );
+}
+
+.mt-scope ::selection {
+  background: oklch(0.65 0.24 34 / 85%);
+  color: oklch(0.98 0.005 80);
+}
+
+/* Display + Arabic typography inside the scope */
+.mt-scope .font-display {
+  font-family: var(--font-bebas), var(--font-cairo), sans-serif;
+  letter-spacing: 0.02em;
+}
+.mt-scope .font-arabic {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+/* Outlined display text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(0.65 0.24 34 / 60%);
+}
+
+/* Black Friday marquee */
+@keyframes mt-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: mt-marquee 28s linear infinite;
+}
+
+/* Slow ember pulse for glow orbs */
+@keyframes mt-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+.animate-glow {
+  animation: mt-glow 6s ease-in-out infinite;
+}
+
+/* Custom scrollbars for schedule panels */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.65 0.24 34 / 40%) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(0.65 0.24 34 / 35%);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.24 34 / 60%);
+}
